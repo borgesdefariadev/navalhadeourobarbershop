@@ -1,6 +1,6 @@
 # Navalha de Ouro
 
-Site institucional de uma página (SPA) para a barbearia Navalha de Ouro, feito em português do Brasil. O projeto usa React, TypeScript e Vite; foi preparado para publicação pelo GitHub Pages e para o domínio `navalhadeouro.com.br`.
+Site institucional de uma página (SPA) para a barbearia Navalha de Ouro, feito em português do Brasil. O projeto usa React, TypeScript e Vite e está preparado para publicação gratuita no GitHub Pages.
 
 ## O que o site inclui
 
@@ -36,7 +36,7 @@ Site institucional de uma página (SPA) para a barbearia Navalha de Ouro, feito 
 
 ## Publicação no GitHub Pages
 
-O workflow em `.github/workflows/deploy-pages.yml` compila e publica o site automaticamente quando há um push para `main` ou quando o workflow é iniciado manualmente. Com `public/CNAME`, o build usa a raiz do domínio próprio. Sem esse arquivo, usa o caminho-base informado pelo GitHub Pages para que assets e navegação funcionem em um repositório publicado sob subcaminho.
+O workflow em `.github/workflows/deploy-pages.yml` compila e publica o site automaticamente quando há um push para `main` ou quando o workflow é iniciado manualmente. O site usa o endereço gratuito `https://borgesdefariadev.github.io/navalhadeourobarbershop/`; o workflow configura o caminho-base do repositório para que assets e navegação funcionem nessa URL.
 
 Para ativar a publicação no repositório:
 
@@ -44,11 +44,9 @@ Para ativar a publicação no repositório:
 2. Envie as alterações para a branch `main`.
 3. Acompanhe a execução em **Actions**. Quando o deploy terminar, o endereço publicado aparecerá no job `Deploy to GitHub Pages`.
 
-## Domínio próprio
+## Hospedagem e domínio
 
-O arquivo `public/CNAME` declara `navalhadeouro.com.br`. Para que o domínio funcione, configure no provedor DNS os registros recomendados pela documentação atual do GitHub Pages e confirme o domínio em **Settings → Pages → Custom domain**. A propagação DNS pode levar algum tempo. Ative HTTPS nessa mesma página quando estiver disponível.
-
-Se a publicação for somente no endereço padrão `usuario.github.io/nome-do-repositorio`, remova `public/CNAME` antes de publicar. O workflow então fornece ao Vite o caminho-base de assets e do React Router por `PAGES_BASE_PATH`.
+O GitHub Pages oferece hospedagem gratuita para este repositório público. Não é necessário contratar um serviço de DNS nem usar o domínio `navalhadeouro.com.br`; o endereço publicado será `https://borgesdefariadev.github.io/navalhadeourobarbershop/`. Um domínio próprio é opcional e normalmente exige registro pago. Para esta versão gratuita, mantenha removido qualquer domínio personalizado nas configurações de **Settings → Pages**.
 
 ## Ajustes necessários antes do lançamento comercial
 
@@ -68,4 +66,3 @@ Os dados abaixo ainda são demonstrativos e devem ser substituídos por informa�
 - `src/App.css` e `src/index.css`: identidade visual, responsividade e estilos globais.
 - `vite.config.ts`: configuração do Vite e caminho-base de publicação.
 - `.github/workflows/deploy-pages.yml`: build e deploy contínuos no GitHub Pages.
-- `public/CNAME`: domínio personalizado usado pelo GitHub Pages.
