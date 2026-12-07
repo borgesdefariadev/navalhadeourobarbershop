@@ -1,75 +1,64 @@
 # Navalha de Ouro
 
-Site institucional de uma página (SPA) para a barbearia Navalha de Ouro, feito em português do Brasil. O projeto usa React, TypeScript e Vite e está preparado para publicação gratuita no GitHub Pages.
+Site institucional demonstrativo de uma página (SPA), desenvolvido em português do Brasil com React, TypeScript e Vite.
 
-## O que o site inclui
+**Demonstração:** [navalhadeoouro.vercel.app](https://navalhadeoouro.vercel.app)
 
-- **Início (Hero):** apresentação da marca e chamadas para conhecer os serviços ou agendar.
-- **Sobre:** seção de apresentação e valores da barbearia.
-- **Serviços e preços:** cartões de serviços com duração estimada e preço demonstrativo.
-- **Depoimentos e galeria:** relatos fictícios identificados como demonstração, avatares de personagens bloqueados e fotos ilustrativas de barbearia.
-- **Contato e agendamento:** formulário com nome, serviço, data e horário; ao enviar, abre o WhatsApp com uma mensagem preenchida.
-- **Navegação:** menu superior e acesso rápido às seções, indicador da seção atual, rolagem suave e layout adaptado para celular, tablet e desktop.
-- **Acessibilidade:** rótulos para controles e navegação, foco visível, suporte à preferência por movimento reduzido e estrutura semântica.
+## Funcionalidades
 
-As fotos da apresentação e da galeria são imagens ilustrativas do Unsplash e não representam o estabelecimento. Substitua-as por fotos próprias quando disponíveis.
+- Apresentação da barbearia, serviços, galeria e contato.
+- Layout responsivo, navegação por seções e suporte a movimento reduzido.
+- Formulário de agendamento que prepara uma mensagem e abre o WhatsApp.
+- Depoimentos identificados como fictícios e avatares ilustrativos.
+- Imagens locais ilustrativas em `public/images/`.
 
 ## Tecnologias
 
-- React 19 e TypeScript
-- Vite 8
-- React Router para navegação client-side
-- Lucide React para ícones
-- Oxlint para lint
-- GitHub Actions e GitHub Pages para publicação automatizada
-
-## Requisitos
-
-- Node.js 22 ou superior
-- npm
+- React 19, TypeScript e Vite 8
+- React Router e Lucide React
+- Oxlint
+- GitHub Actions para publicação no GitHub Pages
+- Vercel para hospedagem da demonstração
 
 ## Desenvolvimento local
 
-1. Instale as dependências: `npm ci`
-2. Inicie o servidor local: `npm run dev`
-3. Gere o build de produção: `npm run build`
-4. Execute o lint: `npm run lint`
-5. Visualize o build localmente: `npm run preview`
+Requisitos: Node.js 22 ou superior e npm.
 
-## Publicação no GitHub Pages
+```bash
+npm ci
+npm run dev
+npm run build
+npm run lint
+npm run preview
+```
 
-O workflow em `.github/workflows/deploy-pages.yml` compila e publica o site automaticamente quando há um push para `main` ou quando o workflow é iniciado manualmente. O site usa o endereço gratuito `https://borgesdefariadev.github.io/navalhadeourobarbershop/`; o workflow configura o caminho-base do repositório para que assets e navegação funcionem nessa URL.
+## Publicação
 
-Para ativar a publicação no repositório:
+### Vercel
 
-1. Abra **Settings → Pages** no GitHub e selecione **GitHub Actions** como origem de publicação, se ainda não estiver configurada.
-2. Envie as alterações para a branch `main`.
-3. Acompanhe a execução em **Actions**. Quando o deploy terminar, o endereço publicado aparecerá no job `Deploy to GitHub Pages`.
+A demonstração está hospedada em [navalhadeoouro.vercel.app](https://navalhadeoouro.vercel.app). O projeto usa `npm run build` e a pasta de saída `dist`; `vercel.json` também configura o fallback necessário para as rotas da SPA. O repositório do projeto é [borgesdefariadev/navalhadeourobarbershop](https://github.com/borgesdefariadev/navalhadeourobarbershop). A integração com o GitHub é gerenciada nas configurações do projeto no painel do Vercel; confirme que ela continua ativa para manter os deploys automáticos após pushes.
 
-## Publicação no Vercel
+### GitHub Pages
 
-O projeto também pode ser publicado no Vercel. Importe o repositório `borgesdefariadev/navalhadeourobarbershop` no painel do Vercel e mantenha as configurações padrão do Vite: comando de build `npm run build` e diretório de saída `dist`. O arquivo `vercel.json` configura o redirecionamento necessário para as rotas da SPA.
+O workflow `.github/workflows/deploy-pages.yml` também publica o site no GitHub Pages a cada push para `main` e pode ser iniciado manualmente pela aba **Actions**. O endereço correspondente é [borgesdefariadev.github.io/navalhadeourobarbershop](https://borgesdefariadev.github.io/navalhadeourobarbershop/). Para habilitá-lo, selecione **GitHub Actions** como origem em **Settings → Pages**.
 
-A versão publicada está em [https://navalhadeoouro.vercel.app](https://navalhadeoouro.vercel.app). Esta publicação foi feita pelo upload do build estático e não está vinculada ao GitHub; alterações futuras precisam de um novo deploy, a menos que o repositório seja conectado ao projeto no Vercel.
+## Conteúdo demonstrativo
 
-## Hospedagem e domínio
+Este projeto é uma demonstração. Antes de usá-lo como site comercial, confirme e atualize:
 
-O GitHub Pages oferece hospedagem gratuita para este repositório público. Não é necessário contratar um serviço de DNS nem usar o domínio `navalhadeouro.com.br`; o endereço publicado será `https://borgesdefariadev.github.io/navalhadeourobarbershop/`. Um domínio próprio é opcional e normalmente exige registro pago. Para esta versão gratuita, mantenha removido qualquer domínio personalizado nas configurações de **Settings → Pages**.
+- Serviços, preços e durações.
+- Endereço e horários de atendimento.
+- Número de WhatsApp configurado em `src/components/Sections.tsx`.
+- Imagens ilustrativas, substituindo-as por fotos próprias quando disponíveis.
+- Depoimentos, substituindo os fictícios somente por avaliações reais e autorizadas.
 
-## Ajustes necessários antes do lançamento comercial
+O projeto não inclui configuração de Google Analytics ou Search Console. Não há métricas de tráfego coletadas pela aplicação.
 
-Os dados abaixo ainda são demonstrativos e devem ser substituídos por informações confirmadas:
+## Organização
 
-- Preços, durações e serviços em `src/components/Sections.tsx`.
-- Depoimentos fictícios e avatares de demonstração; substituir por avaliações reais somente com autorização.
-- Fotos ilustrativas do Unsplash, a substituir por fotos próprias quando disponíveis.
-- Endereço e horários em `src/components/Sections.tsx`.
-- Confirme que o número configurado para o WhatsApp (`21 98314-9424`) é o contato comercial antes da divulgação.
-
-## Organização principal
-
-- `src/App.tsx`: shell, rotas, menu superior, navegação rápida e controle da seção ativa.
+- `src/App.tsx`: shell, rotas e navegação.
 - `src/components/Sections.tsx`: conteúdo das seções e formulário de agendamento.
-- `src/App.css` e `src/index.css`: identidade visual, responsividade e estilos globais.
-- `vite.config.ts`: configuração do Vite e caminho-base de publicação.
-- `.github/workflows/deploy-pages.yml`: build e deploy contínuos no GitHub Pages.
+- `src/App.css` e `src/index.css`: estilos e identidade visual.
+- `vite.config.ts`: configuração do Vite e caminho-base.
+- `vercel.json`: saída de build e rewrite para a SPA.
+- `.github/workflows/deploy-pages.yml`: publicação no GitHub Pages.
