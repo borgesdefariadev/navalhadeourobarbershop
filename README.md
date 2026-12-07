@@ -7,7 +7,7 @@ Site institucional de uma página (SPA) para a barbearia Navalha de Ouro, feito 
 - **Início (Hero):** apresentação da marca e chamadas para conhecer os serviços ou agendar.
 - **Sobre:** seção de apresentação e valores da barbearia.
 - **Serviços e preços:** cartões de serviços com duração estimada e preço demonstrativo.
-- **Depoimentos e galeria:** área reservada a avaliações autorizadas e fotos ilustrativas de barbearia.
+- **Depoimentos e galeria:** relatos fictícios identificados como demonstração, avatares de personagens bloqueados e fotos ilustrativas de barbearia.
 - **Contato e agendamento:** formulário com nome, serviço, data e horário; ao enviar, abre o WhatsApp com uma mensagem preenchida.
 - **Navegação:** menu superior e acesso rápido às seções, indicador da seção atual, rolagem suave e layout adaptado para celular, tablet e desktop.
 - **Acessibilidade:** rótulos para controles e navegação, foco visível, suporte à preferência por movimento reduzido e estrutura semântica.
@@ -61,7 +61,7 @@ O GitHub Pages oferece hospedagem gratuita para este repositório público. Não
 Os dados abaixo ainda são demonstrativos e devem ser substituídos por informações confirmadas:
 
 - Preços, durações e serviços em `src/components/Sections.tsx`.
-- Depoimentos (usar avaliações reais apenas com autorização) no mesmo arquivo.
+- Depoimentos fictícios e avatares de demonstração; substituir por avaliações reais somente com autorização.
 - Fotos ilustrativas do Unsplash, a substituir por fotos próprias quando disponíveis.
 - Endereço e horários em `src/components/Sections.tsx`.
 - Confirme que o número configurado para o WhatsApp (`21 98314-9424`) é o contato comercial antes da divulgação.

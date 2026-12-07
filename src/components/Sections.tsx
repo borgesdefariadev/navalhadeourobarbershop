@@ -4,14 +4,15 @@ import {
   ArrowDown,
   ArrowRight,
   CalendarDays,
-  Check,
   Clock3,
   Crown,
+  LockKeyhole,
   MapPin,
   Quote,
   Scissors,
   ShieldCheck,
   Sparkles,
+  UserRound,
 } from "lucide-react";
 
 const whatsappPhone = "5521983149424";
@@ -51,24 +52,24 @@ const services = [
 const testimonials = [
   {
     quote:
-      "Adicione aqui um depoimento real de cliente, com autorização para publicação.",
-    name: "Cliente (substituir)",
-    service: "Depoimento demonstrativo",
-    initials: "—",
+      "O corte ficou alinhado com o que eu queria, e o acabamento na navalha fez toda a diferença.",
+    name: "Lucas",
+    service: "Corte clássico",
+    avatar: "testimonial-avatar--gold",
   },
   {
     quote:
-      "Conte como foi a experiência na barbearia e o que mais gostou no atendimento.",
-    name: "Cliente (substituir)",
-    service: "Depoimento demonstrativo",
-    initials: "—",
+      "Atendimento tranquilo, barba bem desenhada e toalha quente no ponto. Saí renovado.",
+    name: "Caio",
+    service: "Barba premium",
+    avatar: "testimonial-avatar--burgundy",
   },
   {
     quote:
-      "Use este espaço para uma avaliação verdadeira sobre um serviço realizado.",
-    name: "Cliente (substituir)",
-    service: "Depoimento demonstrativo",
-    initials: "—",
+      "Fiz o combo de corte e barba. Curti o cuidado em cada etapa e o resultado final.",
+    name: "Rafael",
+    service: "Corte + barba",
+    avatar: "testimonial-avatar--olive",
   },
 ];
 
@@ -350,7 +351,7 @@ export function Stories() {
     <section className="stories-section section-pad" id="experiencias">
       <div className="container">
         <SectionTitle
-          eyebrow="DEPOIMENTOS DE CLIENTES"
+          eyebrow="DEPOIMENTOS FICTÍCIOS • DEMONSTRAÇÃO"
           title={
             <>
               Uma experiência que
@@ -358,7 +359,7 @@ export function Stories() {
               <em>fala por si.</em>
             </>
           }
-          copy="Espaço reservado para avaliações reais, publicadas com autorização."
+          copy="Relatos e personagens ilustrativos, criados apenas para apresentar o projeto."
         />
         <div className="testimonial-grid">
           {testimonials.map((item) => (
@@ -366,12 +367,24 @@ export function Stories() {
               <Quote className="quote-icon" size={24} />
               <p>“{item.quote}”</p>
               <div className="testimonial-person">
-                <span className="initials">{item.initials}</span>
-                <span>
+                <span
+                  className={`testimonial-avatar ${item.avatar}`}
+                  role="img"
+                  aria-label="Avatar ilustrativo de personagem bloqueado"
+                >
+                  <UserRound size={29} strokeWidth={1.5} aria-hidden="true" />
+                  <span className="testimonial-lock" aria-hidden="true">
+                    <LockKeyhole size={12} />
+                  </span>
+                </span>
+                <span className="testimonial-profile">
                   <b>{item.name}</b>
                   <small>{item.service}</small>
                 </span>
-                <Check className="verified" size={15} />
+                <span className="testimonial-status">
+                  <LockKeyhole size={10} aria-hidden="true" />
+                  BLOQUEADO
+                </span>
               </div>
             </article>
           ))}
