@@ -7,10 +7,12 @@ Site institucional de uma página (SPA) para a barbearia Navalha de Ouro, feito 
 - **Início (Hero):** apresentação da marca e chamadas para conhecer os serviços ou agendar.
 - **Sobre:** seção de apresentação e valores da barbearia.
 - **Serviços e preços:** cartões de serviços com duração estimada e preço demonstrativo.
-- **Depoimentos e galeria:** área reservada a avaliações autorizadas e ilustrações CSS provisórias.
+- **Depoimentos e galeria:** área reservada a avaliações autorizadas e fotos ilustrativas de barbearia.
 - **Contato e agendamento:** formulário com nome, serviço, data e horário; ao enviar, abre o WhatsApp com uma mensagem preenchida.
 - **Navegação:** menu superior e acesso rápido às seções, indicador da seção atual, rolagem suave e layout adaptado para celular, tablet e desktop.
 - **Acessibilidade:** rótulos para controles e navegação, foco visível, suporte à preferência por movimento reduzido e estrutura semântica.
+
+As fotos da apresentação e da galeria são imagens ilustrativas do Unsplash e não representam o estabelecimento. Substitua-as por fotos próprias quando disponíveis.
 
 ## Tecnologias
 
@@ -44,6 +46,12 @@ Para ativar a publicação no repositório:
 2. Envie as alterações para a branch `main`.
 3. Acompanhe a execução em **Actions**. Quando o deploy terminar, o endereço publicado aparecerá no job `Deploy to GitHub Pages`.
 
+## Publicação no Vercel
+
+O projeto também pode ser publicado no Vercel. Importe o repositório `borgesdefariadev/navalhadeourobarbershop` no painel do Vercel e mantenha as configurações padrão do Vite: comando de build `npm run build` e diretório de saída `dist`. O arquivo `vercel.json` configura o redirecionamento necessário para as rotas da SPA.
+
+A versão publicada está em [https://navalhadeoouro.vercel.app](https://navalhadeoouro.vercel.app). Esta publicação foi feita pelo upload do build estático e não está vinculada ao GitHub; alterações futuras precisam de um novo deploy, a menos que o repositório seja conectado ao projeto no Vercel.
+
 ## Hospedagem e domínio
 
 O GitHub Pages oferece hospedagem gratuita para este repositório público. Não é necessário contratar um serviço de DNS nem usar o domínio `navalhadeouro.com.br`; o endereço publicado será `https://borgesdefariadev.github.io/navalhadeourobarbershop/`. Um domínio próprio é opcional e normalmente exige registro pago. Para esta versão gratuita, mantenha removido qualquer domínio personalizado nas configurações de **Settings → Pages**.
@@ -54,10 +62,9 @@ Os dados abaixo ainda são demonstrativos e devem ser substituídos por informa�
 
 - Preços, durações e serviços em `src/components/Sections.tsx`.
 - Depoimentos (usar avaliações reais apenas com autorização) no mesmo arquivo.
-- Arte CSS da galeria, a substituir por fotos próprias quando disponíveis.
+- Fotos ilustrativas do Unsplash, a substituir por fotos próprias quando disponíveis.
 - Endereço e horários em `src/components/Sections.tsx`.
-- Número do WhatsApp comercial: hoje o botão abre o WhatsApp com texto preenchido, sem direcionar para um número específico.
-- Ano de fundação indicado como `20XX` na identidade visual.
+- Confirme que o número configurado para o WhatsApp (`21 98314-9424`) é o contato comercial antes da divulgação.
 
 ## Organização principal
 

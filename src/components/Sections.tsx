@@ -14,6 +14,8 @@ import {
   Sparkles,
 } from "lucide-react";
 
+const whatsappPhone = "5521983149424";
+
 const services = [
   {
     name: "Corte clássico",
@@ -76,18 +78,24 @@ const galleryCards = [
     title: "Precisão em cada corte",
     kind: "gallery-art gallery-art--one",
     caption: "O clássico nunca sai de moda",
+    image: "/images/barber-haircut.jpg",
+    alt: "Barbeiro finalizando o corte de cabelo de um cliente",
   },
   {
     number: "02",
     title: "O ritual da barba",
     kind: "gallery-art gallery-art--two",
     caption: "Cuidado que se sente",
+    image: "/images/barber-beard.jpg",
+    alt: "Barbeiro aparando a barba de um cliente com tesoura",
   },
   {
     number: "03",
     title: "Seu estilo, sua assinatura",
     kind: "gallery-art gallery-art--three",
     caption: "Feito para você",
+    image: "/images/barber-tools.jpg",
+    alt: "Máquinas, tesouras e produtos de barbearia organizados",
   },
 ];
 
@@ -154,12 +162,18 @@ export function Hero() {
         </div>
         <div
           className="hero-visual"
-          aria-label="Ilustração da identidade da Navalha de Ouro"
+          aria-label="Imagem ilustrativa de atendimento em uma barbearia"
         >
           <div className="visual-frame">
+            <img
+              className="visual-photo"
+              src="/images/barber-haircut.jpg"
+              alt="Barbeiro trabalhando no corte de cabelo de um cliente"
+              fetchPriority="high"
+            />
             <div className="visual-topline">
-              <span>DESDE • 20XX</span>
-              <span>EST. N° 01</span>
+              <span>NAVALHA DE OURO</span>
+              <span>BARBEARIA</span>
             </div>
             <div className="hero-emblem">
               <span className="emblem-ring">
@@ -209,22 +223,17 @@ export function Sobre() {
     <section className="about-section section-pad" id="sobre">
       <div className="container about-grid">
         <div className="about-visual">
-          <div className="about-orbit orbit-one" />
-          <div className="about-orbit orbit-two" />
-          <div className="about-monogram">
-            N<span>✦</span>O
-          </div>
+          <img
+            className="about-photo"
+            src="/images/barber-beard.jpg"
+            alt="Barbeiro cuidando da barba de um cliente"
+            loading="lazy"
+            decoding="async"
+          />
           <div className="about-label">
-            <span>DESDE</span>
-            <strong>20XX</strong>
-            <small>TRADIÇÃO EM CADA DETALHE</small>
-          </div>
-          <div className="about-corner">
-            N° 01
-            <br />
-            BARBER
-            <br />
-            CLUB
+            <span>NAVALHA DE OURO</span>
+            <strong>Seu estilo</strong>
+            <small>CUIDADO EM CADA DETALHE</small>
           </div>
         </div>
         <div className="about-copy">
@@ -380,12 +389,16 @@ export function Stories() {
           {galleryCards.map((card) => (
             <article className={card.kind} key={card.number}>
               <div className="gallery-art-inner">
+                <img
+                  className="gallery-photo"
+                  src={card.image}
+                  alt={card.alt}
+                  loading="lazy"
+                  decoding="async"
+                />
                 <span className="gallery-number">
                   {card.number} / NAVALHA DE OURO
                 </span>
-                <div className="gallery-symbol">
-                  <Scissors size={40} strokeWidth={1} />
-                </div>
                 <span className="gallery-caption">{card.caption}</span>
               </div>
               <h4>
@@ -412,7 +425,7 @@ export function Contact() {
     const time = String(formData.get("time") ?? "");
     const message = `Olá! Meu nome é ${name} e gostaria de agendar ${service} para ${date}, às ${time}.`;
     window.open(
-      `https://wa.me/?text=${encodeURIComponent(message)}`,
+      `https://wa.me/${whatsappPhone}?text=${encodeURIComponent(message)}`,
       "_blank",
       "noopener,noreferrer",
     );

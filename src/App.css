@@ -351,21 +351,26 @@
   flex-direction: column;
   justify-content: space-between;
   padding: 21px;
+  overflow: hidden;
   border: 1px solid rgba(201, 166, 90, 0.48);
   border-radius: 16px;
-  background:
-    radial-gradient(
-      ellipse at 50% 42%,
-      rgba(201, 166, 90, 0.13),
-      transparent 58%
-    ),
-    linear-gradient(145deg, #24251f, #191a16 66%);
+  background: #191a16;
   box-shadow: 0 28px 80px rgba(0, 0, 0, 0.24);
+}
+.visual-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.48;
+  filter: brightness(0.8) saturate(0.75);
 }
 .visual-frame::before {
   content: "";
   position: absolute;
   inset: 8px;
+  z-index: 2;
   border: 1px solid rgba(201, 166, 90, 0.13);
   border-radius: 11px;
   pointer-events: none;
@@ -388,6 +393,8 @@
   font-size: 10px;
 }
 .hero-emblem {
+  position: relative;
+  z-index: 1;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -500,75 +507,54 @@
 .about-visual {
   height: 430px;
   position: relative;
-  display: grid;
-  place-items: center;
   overflow: hidden;
   border-radius: 14px;
-  background: #dfd8c8;
+  background: #252621;
+}
+.about-visual::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 38%, rgba(0, 0, 0, 0.76));
+  pointer-events: none;
+}
+.about-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 .about-visual::before {
   content: "";
   position: absolute;
   inset: 14px;
+  z-index: 2;
   border: 1px solid rgba(111, 91, 49, 0.24);
   border-radius: 9px;
 }
-.about-orbit {
-  position: absolute;
-  width: 330px;
-  height: 330px;
-  border: 1px solid rgba(117, 96, 55, 0.24);
-  border-radius: 50%;
-}
-.orbit-two {
-  width: 255px;
-  height: 255px;
-  border-style: dashed;
-  opacity: 0.65;
-}
-.about-monogram {
-  position: relative;
-  color: #25251f;
-  font-family: var(--serif);
-  font-size: 98px;
-  letter-spacing: -13px;
-}
-.about-monogram span {
-  color: #ad8b45;
-  font-size: 20px;
-  vertical-align: 35px;
-}
 .about-label {
   position: absolute;
+  z-index: 2;
   left: 25px;
   bottom: 25px;
   display: flex;
   flex-direction: column;
   gap: 3px;
-  color: #8b784a;
+  color: #e8dfc7;
   font-size: 8px;
   letter-spacing: 2px;
 }
 .about-label strong {
-  color: #2b2b25;
+  color: var(--gold-bright);
   font-family: var(--serif);
   font-size: 27px;
-  font-weight: 400;
-  letter-spacing: 1px;
 }
 .about-label small {
-  color: #777367;
-  font-size: 7px;
-}
-.about-corner {
-  position: absolute;
-  top: 25px;
-  right: 25px;
-  color: #786947;
+  color: #d3c9b0;
   font-size: 8px;
-  line-height: 1.7;
-  letter-spacing: 1.5px;
-  text-align: right;
+  letter-spacing: 1.6px;
+  font-weight: 400;
 }
 .section-title .eyebrow {
   margin-bottom: 17px;
@@ -865,46 +851,36 @@
   color: #d9c99d;
   background: #2c2d27;
 }
-.gallery-art-inner::before,
-.gallery-art-inner::after {
+.gallery-art-inner::before {
   content: "";
   position: absolute;
-  width: 170px;
-  height: 170px;
-  border: 1px solid rgba(219, 192, 119, 0.2);
-  border-radius: 50%;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0.56),
+    transparent 42%,
+    rgba(0, 0, 0, 0.68)
+  );
+  pointer-events: none;
 }
-.gallery-art-inner::before {
-  top: 26px;
-  left: calc(50% - 85px);
+.gallery-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.35s ease;
 }
-.gallery-art-inner::after {
-  top: 43px;
-  left: calc(50% - 68px);
-  border-style: dashed;
-}
-.gallery-art--two .gallery-art-inner {
-  background: #4a4336;
-}
-.gallery-art--three .gallery-art-inner {
-  background: #34372f;
+.gallery-art:hover .gallery-photo {
+  transform: scale(1.04);
 }
 .gallery-number,
 .gallery-caption {
   position: relative;
-  z-index: 1;
+  z-index: 2;
   font-size: 8px;
   letter-spacing: 1.4px;
-}
-.gallery-symbol {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  color: #d2b66f;
-}
-.gallery-symbol svg {
-  transform: rotate(-33deg);
 }
 .gallery-caption {
   align-self: end;
